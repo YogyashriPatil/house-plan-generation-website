@@ -20,33 +20,70 @@ export const generateHousePlan = async (req, res) => {
     const { plan_name, total_area, floors, rooms_count, preferences } = req.body;
 
     // 🧠 Step 1: Prompt for AI to generate a JavaScript function
-    const prompt = `
-      You are an expert architectural design AI that creates valid JavaScript functions 
-      to draw realistic 2D residential house floor plans on HTML canvas.
+    // const prompt = `
+    //   You are an expert architectural design AI that creates valid JavaScript functions 
+    //   to draw realistic 2D residential house floor plans on HTML canvas.
 
-      Generate a function named drawHousePlan(ctx) that:
-      - Uses ctx.strokeRect(x, y, w, h) to draw room boundaries.
-      - Uses ctx.fillText("RoomName", x+10, y+20) to label rooms.
-      - The layout should be logical:
-        * Living Room near entrance
-        * Kitchen adjacent to Living Room
-        * Bedrooms in quiet side
-        * Bathroom near bedrooms
-        * Balcony or Parking added logically
-      - Scale drawing dimensions according to total area and room count.
-      - If floors > 1, divide canvas into 2 floor layouts.
-      - Include standard rooms even if user didn’t specify (like washroom, balcony, parking).
-      - Do not include markdown, explanations, or non-JavaScript content.
-      - Output valid JS only.
+    //   Generate a function named drawHousePlan(ctx) that:
+    //   - Uses ctx.strokeRect(x, y, w, h) to draw room boundaries.
+    //   - Uses ctx.fillText("RoomName", x+10, y+20) to label rooms.
+    //   - The layout should be logical:
+    //     * Living Room near entrance
+    //     * Kitchen adjacent to Living Room
+    //     * Bedrooms in quiet side
+    //     * Bathroom near bedrooms
+    //     * Balcony or Parking added logically
+    //   - Scale drawing dimensions according to total area and room count.
+    //   - If floors > 1, divide canvas into 2 floor layouts.
+    //   - Include standard rooms even if user didn’t specify (like washroom, balcony, parking).
+    //   - Do not include markdown, explanations, or non-JavaScript content.
+    //   - Output valid JS only.
 
-      User input:
-        - Total area: ${total_area} sq.ft
-        - Floors: ${floors}
-        - Rooms count: ${rooms_count}
-        - ${preferences ? "Preferences: " + preferences : "Standard layout"}
-      `;
+    //   User input:
+    //     - Total area: ${total_area} sq.ft
+    //     - Floors: ${floors}
+    //     - Rooms count: ${rooms_count}
+    //     - ${preferences ? "Preferences: " + preferences : "Standard layout"}
+    //   `;
 
-    // 🧠 Step 2: Generate the drawing function using Gemini
+    const prompt = `You are an expert architectural design AI that generates realistic, visually appealing 2D residential floor plans using HTML Canvas.
+
+Create a JavaScript function named drawHousePlan(ctx) that:
+  - Draws clean, proportionally scaled floor-plan layouts using strokeRect(), fillRect(), moveTo(), lineTo(), arc(), fillText().
+  - Draws detailed room boundaries with proper wall thickness.
+  - Adds doors (arc-style swing doors), windows (thin line gaps), and internal partitions.
+  - Labels all rooms clearly using ctx.fillText().
+  - Ensures logical layout planning:
+      * Living Room connected to entrance
+      * Kitchen adjacent or near Living Room
+      * Bedrooms placed at quieter zones
+      * Bathroom near bedrooms
+      * Add balcony / parking / utility where appropriate
+  - Automatically infers missing standard rooms (toilet, wash area, balcony, parking).
+  - Scales room sizes proportionally based on:
+      * Total area: ${total_area} sq.ft
+      * Floors: ${floors}
+      * Rooms count: ${rooms_count}
+  - If multiple floors exist, split the canvas visually into separate floor layouts.
+  - Add visual enhancements:
+      * Light shading for rooms using fillStyle with low opacity.
+      * Different shading per room type.
+      * Door swing arcs for realistic look.
+      * Window lines along external walls.
+      * Simple furniture icons where appropriate (bed rectangle, sofa rectangle, kitchen counter).
+  - The output must be ONLY a valid JavaScript function (no comments, no markdown, no explanations).
+  - The function must run without modification.
+
+  * Note- 
+    - make the background white. It's compulsory.
+    - adjust the image size.
+    - And the plan or image proper in the canvas
+User Input:
+  Total Area: ${total_area} sq.ft
+  Floors: ${floors}
+  Rooms Count: ${rooms_count}
+  ${preferences ? "Preferences: " + preferences : "Standard functional layout"}
+`
     const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
     const result = await model.generateContent(prompt);
     let jsFunctionCode = result.response.text().trim();

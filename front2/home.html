@@ -25,12 +25,28 @@
       overflow-x: hidden;
     }
 
+     * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(270deg, #0f2027, #203a43, #2c5364, #3a1c71, #000000);
+      background-size: 600% 600%;
+      animation: gradientMove 16s ease infinite;
+      color: #fff;
+    }
+
     @keyframes gradientMove {
       0% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
       100% { background-position: 0% 50%; }
     }
-
     /* ===== Glass Navbar ===== */
     .navbar {
       width: 100%;

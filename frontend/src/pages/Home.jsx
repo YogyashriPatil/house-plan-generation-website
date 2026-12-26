@@ -22,7 +22,9 @@ export const Home = () => {
           <div className='text-white'>
             <StepsToFollow />
           </div>
-            <Button textValue="Generate a Plan"/>
+          <div className='pointer-fine:in-enabled:'>
+            <Button textValue="🏠 Generate a Plan"/>
+          </div>
         </div>
         
     </div>
